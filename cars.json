@@ -1,0 +1,36 @@
+{
+    "cars": [
+        {
+            "name": "Toyota Corolla 2019",
+            "mileage": 45000,
+            "type": "Sedan",
+            "doors": 4,
+            "fuel": "Petrol",
+            "img": "static/car1.jpg"
+        },
+        {
+            "name": "Honda Civic 2018",
+            "mileage": 60000,
+            "type": "Sedan",
+            "doors": 4,
+            "fuel": "Petrol",
+            "img": "static/car2.jpg"
+        },
+        {
+            "name": "Suzuki Alto 2020",
+            "mileage": 20000,
+            "type": "Hatchback",
+            "doors": 4,
+            "fuel": "Petrol",
+            "img": "static/car3.jpg"
+        },
+        {
+            "name": "MG ZS EV 2022",
+            "mileage": 15000,
+            "type": "SUV",
+            "doors": 4,
+            "fuel": "Electric",
+            "img": "static/car4.jpg"
+        }
+    ]
+}

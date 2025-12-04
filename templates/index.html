@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block title %}Predict Car Price{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto bg-white p-8 rounded-xl shadow-2xl border border-gray-100">
+    <h1 class="text-4xl font-extrabold text-gray-900 mb-2 text-center">
+        Predict Your Car's Price
+    </h1>
+    <p class="text-center text-gray-600 mb-10 text-lg">
+        Enter the details to get an instant price estimation.
+    </p>
+
+    <!-- Form links to the predict route in app.py -->
+    <form method="POST" action="{{ url_for('predict') }}" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <!-- Dropdown fields are populated by the 'dropdown_data' variable passed from the Flask view -->
+        <!-- Row 1: Core Details -->
+        <div class="form-group">
+            <label for="company_name" class="block text-sm font-semibold text-gray-700 mb-1">Company Name</label>
+            <select id="company_name" name="company_name" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Company</option>
+                {% for company in dropdown_data.get('Company Name', []) %}
+                    <option value="{{ company }}">{{ company }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="model_name" class="block text-sm font-semibold text-gray-700 mb-1">Model Name</label>
+            <select id="model_name" name="model_name" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Model</option>
+                {% for model in dropdown_data.get('Model Name', []) %}
+                    <option value="{{ model }}">{{ model }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="model_year" class="block text-sm font-semibold text-gray-700 mb-1">Model Year</label>
+            <select id="model_year" name="model_year" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Year</option>
+                {% for year in dropdown_data.get('Model Year', []) %}
+                    <option value="{{ year }}">{{ year }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <!-- Row 2: Performance Details -->
+        <div class="form-group">
+            <label for="mileage" class="block text-sm font-semibold text-gray-700 mb-1">Mileage (km)</label>
+            <input type="number" id="mileage" name="mileage" required min="0" placeholder="e.g., 50000" class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+        </div>
+
+        <div class="form-group">
+            <label for="engine_capacity" class="block text-sm font-semibold text-gray-700 mb-1">Engine Capacity (cc)</label>
+            <input type="number" id="engine_capacity" name="engine_capacity" required min="100" placeholder="e.g., 1300" class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+        </div>
+
+        <div class="form-group">
+            <label for="engine_type" class="block text-sm font-semibold text-gray-700 mb-1">Engine Type</label>
+            <select id="engine_type" name="engine_type" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Engine Type</option>
+                {% for type in dropdown_data.get('Engine Type', []) %}
+                    <option value="{{ type }}">{{ type }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Row 3: Aesthetic & Mechanical -->
+        <div class="form-group">
+            <label for="color" class="block text-sm font-semibold text-gray-700 mb-1">Color</label>
+            <select id="color" name="color" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Color</option>
+                {% for color in dropdown_data.get('Color', []) %}
+                    <option value="{{ color }}">{{ color }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="body_type" class="block text-sm font-semibold text-gray-700 mb-1">Body Type</label>
+            <select id="body_type" name="body_type" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Body Type</option>
+                {% for body in dropdown_data.get('Body Type', []) %}
+                    <option value="{{ body }}">{{ body }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="transmission_type" class="block text-sm font-semibold text-gray-700 mb-1">Transmission Type</label>
+            <select id="transmission_type" name="transmission_type" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Transmission</option>
+                {% for trans in dropdown_data.get('Transmission Type', []) %}
+                    <option value="{{ trans }}">{{ trans }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Row 4: Location and Status (Note: The user's model training script did not use these, but they are included for completeness based on the provided data snippet) -->
+        <div class="form-group">
+            <label for="location" class="block text-sm font-semibold text-gray-700 mb-1">Location</label>
+            <select id="location" name="location" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Location</option>
+                {% for loc in dropdown_data.get('Location', []) %}
+                    <option value="{{ loc }}">{{ loc }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="assembly" class="block text-sm font-semibold text-gray-700 mb-1">Assembly</label>
+            <select id="assembly" name="assembly" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Assembly</option>
+                {% for assm in dropdown_data.get('Assembly', []) %}
+                    <option value="{{ assm }}">{{ assm }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="registration_status" class="block text-sm font-semibold text-gray-700 mb-1">Registration Status</label>
+            <select id="registration_status" name="registration_status" required class="mt-1 block w-full px-3 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-lg shadow-sm transition duration-150">
+                <option value="">Select Status</option>
+                {% for status in dropdown_data.get('Registration Status', []) %}
+                    <option value="{{ status }}">{{ status }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <!-- Submit Button (Spanning all columns) -->
+        <div class="md:col-span-3 mt-8">
+            <button type="submit" class="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-xl text-lg font-bold text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transform transition duration-200 hover:scale-[1.005]">
+                Get Price Estimate
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}
